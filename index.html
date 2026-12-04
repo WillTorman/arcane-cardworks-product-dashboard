@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#03045e">
+    <meta name="description" content="A local product catalog manager for Arcane Cardworks.">
+    <title>Arcane Cardworks | Product Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Arcane Cardworks home">
+        <span class="brand-mark" aria-hidden="true">AC</span>
+        <span>Arcane Cardworks</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#products">Products</a>
+        <a href="#file-manager">File manager</a>
+      </nav>
+    </header>
+
+    <main id="top" class="page-shell">
+      <section class="page-intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">CATALOG WORKSPACE</p>
+          <h1 id="page-title">Product file manager</h1>
+          <p class="intro-copy">Load, maintain, and export your store’s product catalog.</p>
+        </div>
+        <span class="local-badge"><span aria-hidden="true"></span> Files stay on this device</span>
+      </section>
+
+      <div class="workspace-grid">
+        <aside id="file-manager" class="panel file-panel" aria-labelledby="file-manager-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">FILE MANAGEMENT</p>
+              <h2 id="file-manager-title">Product catalog</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">↥</span>
+          </div>
+          <p class="panel-copy">Load your store’s product catalog from a JSON file.</p>
+
+          <label class="button button-primary file-picker-button" for="catalog-file">
+            <span aria-hidden="true">↑</span>
+            Load JSON file
+          </label>
+          <input id="catalog-file" class="visually-hidden" type="file" accept=".json,application/json">
+
+          <div class="file-summary">
+            <span class="summary-label">FILE NAME</span>
+            <strong id="file-name">No file loaded</strong>
+          </div>
+          <div class="file-summary">
+            <span class="summary-label">PRODUCTS LOADED</span>
+            <strong id="file-count">0 products</strong>
+          </div>
+          <p id="file-message" class="message" role="status" aria-live="polite">
+            Choose a JSON file to get started.
+          </p>
+          <ul id="import-issues" class="issue-list" aria-label="Import issues" hidden></ul>
+          <p class="privacy-note"><span aria-hidden="true">●</span> Your catalog is processed locally in your browser.</p>
+        </aside>
+
+        <section id="products" class="panel products-panel" aria-labelledby="products-title">
+          <div class="products-heading">
+            <div>
+              <p class="eyebrow">YOUR INVENTORY</p>
+              <h2 id="products-title">Product list</h2>
+              <p id="product-count" class="product-count">0 products</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="add-product" class="button button-primary" type="button">
+                <span aria-hidden="true">＋</span> Add new product
+              </button>
+              <button id="save-json" class="button button-secondary" type="button">
+                <span aria-hidden="true">↓</span> Save JSON
+              </button>
+            </div>
+          </div>
+
+          <div class="list-tools">
+            <label class="search-box" for="product-search">
+              <span aria-hidden="true">⌕</span>
+              <span class="visually-hidden">Search products</span>
+              <input id="product-search" type="search" placeholder="Search products..." autocomplete="off">
+            </label>
+            <span id="search-summary" class="search-summary"></span>
+          </div>
+
+          <p id="product-message" class="message product-message" role="status" aria-live="polite"></p>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="visually-hidden">Product catalog and available actions</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Card name</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Stock</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="product-rows"></tbody>
+            </table>
+            <div id="empty-state" class="empty-state">
+              <span class="empty-icon" aria-hidden="true">◇</span>
+              <h3>No products to show</h3>
+              <p>Load a catalog or add your first product to get started.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="page-footer">Arcane Cardworks <span aria-hidden="true">·</span> Product management</footer>
+    </main>
+
+    <dialog id="product-dialog" class="product-dialog" aria-labelledby="form-title">
+      <form id="product-form" novalidate>
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">PRODUCT DETAILS</p>
+            <h2 id="form-title">Add product</h2>
+          </div>
+          <button id="close-dialog" class="icon-button" type="button" aria-label="Close form">×</button>
+        </div>
+        <p id="form-intro" class="panel-copy">Add the product details below.</p>
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="product-id">ID <span aria-hidden="true">*</span></label>
+            <input id="product-id" name="id" type="text" required autocomplete="off" aria-describedby="error-id">
+            <small id="error-id" class="field-error"></small>
+          </div>
+          <div class="field">
+            <label for="product-name">Card name <span aria-hidden="true">*</span></label>
+            <input id="product-name" name="name" type="text" required autocomplete="off" aria-describedby="error-name">
+            <small id="error-name" class="field-error"></small>
+          </div>
+          <div class="field">
+            <label for="product-image">Image URL <span class="optional">(optional)</span></label>
+            <input id="product-image" name="imageUrl" type="url" autocomplete="url" aria-describedby="error-imageUrl">
+            <small id="error-imageUrl" class="field-error"></small>
+          </div>
+          <div class="field">
+            <label for="product-price">Price (USD) <span aria-hidden="true">*</span></label>
+            <div class="input-prefix">
+              <span aria-hidden="true">$</span>
+              <input id="product-price" name="price" type="number" min="0" step="0.01" required inputmode="decimal" aria-describedby="error-price">
+            </div>
+            <small id="error-price" class="field-error"></small>
+          </div>
+          <div class="field field-wide">
+            <label for="product-description">Description <span class="optional">(optional)</span></label>
+            <textarea id="product-description" name="description" rows="3" aria-describedby="error-description"></textarea>
+            <small id="error-description" class="field-error"></small>
+          </div>
+          <div class="field">
+            <label for="product-quantity">Stock quantity <span aria-hidden="true">*</span></label>
+            <input id="product-quantity" name="quantity" type="number" min="0" step="1" required inputmode="numeric" aria-describedby="error-quantity">
+            <small id="error-quantity" class="field-error"></small>
+          </div>
+          <div class="field field-stock">
+            <span class="field-label">Availability <span aria-hidden="true">*</span></span>
+            <label class="switch-label" for="product-in-stock">
+              <input id="product-in-stock" name="inStock" type="checkbox">
+              <span class="switch" aria-hidden="true"></span>
+              <span>In stock</span>
+            </label>
+            <small id="error-inStock" class="field-error"></small>
+          </div>
+        </div>
+
+        <div class="dialog-actions">
+          <button id="cancel-form" class="button button-quiet" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save product</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
