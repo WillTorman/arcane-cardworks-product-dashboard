@@ -2,6 +2,8 @@
 
 A small, client-side catalog utility for loading, reviewing, editing, and exporting Arcane Cardworks products. Product data is processed in your browser and is not uploaded to a server.
 
+**Demo:** [Watch the demo on YouTube](https://youtu.be/sAIZf_PwSDs)
+
 ## Run the application
 
 1. Keep `index.html`, `styles.css`, and `app.js` in the same folder.
